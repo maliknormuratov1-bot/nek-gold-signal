@@ -1,0 +1,45 @@
+name: NEK Gold Telegram Test
+
+on:
+
+  workflow_dispatch:
+
+jobs:
+
+  send-message:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Send Telegram message
+
+        env:
+
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+
+        run: |
+
+          python - <<'PY'
+
+          import os
+
+          import requests
+
+          url = f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/sendMessage"
+
+          response = requests.post(url, json={
+
+              "chat_id": os.environ["CHAT_ID"],
+
+              "text": "🚀 NEK GOLD SIGNAL BOT: тест хабар муваффақиятли!"
+
+          }, timeout=20)
+
+          response.raise_for_status()
+
+          print("Telegram хабар юборилди!")
+
+          PY
